@@ -1,0 +1,5 @@
+{
+  "name": "mitaa",
+  "type": "module",
+  "scripts": { "start": "node server.js" }
+}
