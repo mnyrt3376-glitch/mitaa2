@@ -1,129 +1,155 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ميتاء – مساعدك الذكي</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العقل اليمني - أبو بنيان عطاء</title>
 <style>
-:root{--bg:#fff;--surf:#f0f2f5;--text:#1c1e21;--mute:#65676b;--brand:#0866ff;--grad:linear-gradient(135deg,#0866ff,#a033ff 60%,#ff5c87);--bub:#e8f0ff;--line:#dadde1}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#18191a;--surf:#242526;--text:#e4e6eb;--mute:#b0b3b8;--bub:#263a5e;--line:#3a3b3c;color-scheme:dark}}
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex}
-#side{width:260px;background:var(--surf);padding:12px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
-#side button{border:0;background:none;color:var(--text);text-align:start;padding:10px;border-radius:10px;font:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#side button.on,#side button:hover{background:var(--line)}
-#new{background:var(--grad)!important;color:#fff!important;text-align:center!important;font-weight:600}
-main{flex:1;display:flex;flex-direction:column;min-width:0}
-header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
-.logo{width:32px;height:32px;border-radius:50%;background:var(--grad);flex:none}
-#menu{display:none;border:0;background:none;font-size:22px;color:var(--text)}
-#msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.m{max-width:85%;padding:10px 14px;border-radius:18px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.u{background:var(--bub);align-self:flex-start}.a{background:var(--surf);align-self:flex-end}
-#hero{margin:auto;text-align:center}.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
-.chips button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:20px;padding:8px 14px;font:inherit;cursor:pointer}
-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:flex-end}
-textarea{flex:1;resize:none;max-height:120px;border:1px solid var(--line);background:var(--surf);color:var(--text);border-radius:22px;padding:10px 16px;font:inherit}
-.ib{width:42px;height:42px;border-radius:50%;border:0;background:var(--grad);color:#fff;font-size:18px;cursor:pointer;flex:none}
-.ib.g{background:var(--surf);color:var(--text)}
-#studio{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding:12px 14px 20px}
-#studio[hidden]{display:none}.sbox{max-width:720px;margin:auto;display:flex;flex-direction:column;gap:12px}
-.shead{display:flex;justify-content:space-between;align-items:center}.shead button{border:0;background:var(--surf);color:var(--text);width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer}
-#cv{width:100%;height:auto;border-radius:12px;background:var(--surf);min-height:160px}
-.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ctl label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
-.ctl select,.ctl textarea,.ctl input[type=color]{font:inherit;background:var(--surf);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px;width:100%}
-.btn{border:0;border-radius:12px;padding:12px;font:inherit;cursor:pointer;background:var(--surf);color:var(--text)}.btn.p{background:var(--grad);color:#fff;font-weight:600}
-@media(max-width:700px){#side{position:fixed;inset:0 0 0 auto;z-index:5;transform:translateX(100%);transition:.2s}#side.open{transform:none}#menu{display:block}}
+*{box-sizing:border-box;margin:0;font-family:sans-serif}
+body{height:100vh;display:flex;flex-direction:column;background:#EFE6D9}
+.top{background:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}
+.credit-top{background:#fff;text-align:center;font-size:12px;font-weight:900;color:#008069;padding:6px;border-bottom:1px solid #eee}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;padding:12px 16px 140px 16px;gap:12px;overflow-y:auto}
+.dots{width:90px;height:90px;position:relative}
+.dot{position:absolute;width:24px;height:24px;border-radius:50%}
+.d1{background:#5A4CFF;left:10px;top:15px}.d2{background:#7A4CFF;left:35px;top:3px}.d3{background:#9B6CFF;left:60px;top:10px}.d4{background:#FF7AFF;left:65px;top:35px}.d5{background:#D86CFF;left:50px;top:60px}.d6{background:#5A6CFF;left:10px;top:45px}.d7{background:#6A5CFF;left:30px;top:65px}
+.greet{font-size:17px;font-weight:900;text-align:center;line-height:1.6;background:#fff;padding:12px 20px;border-radius:14px;box-shadow:0 1px 3px #0002}
+.suggest{width:100%;max-width:380px;display:flex;flex-direction:column;gap:8px}
+.chip{background:#fff;border-radius:14px;padding:13px 12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 2px #0001;font-size:13px;font-weight:700;cursor:pointer}
+#chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;padding:0 12px 140px 12px}
+.msg{max-width:82%;padding:10px 14px;border-radius:12px;background:#fff;margin:6px 0;font-weight:700;font-size:15px;line-height:1.5;word-wrap:break-word}
+.me{align-self:flex-end;background:#D9FDD3}.bot{align-self:flex-start}
+.bar-wrap{position:fixed;bottom:0;left:0;right:0;background:#F0F2F5;border-top:1px solid #ddd}
+.credit-bottom{text-align:center;font-size:11px;font-weight:800;color:#667781;padding:5px}
+.bar{display:flex;gap:6px;align-items:center;padding:8px 8px 18px 8px;direction:ltr}
+.bar input{flex:1;border:none;border-radius:22px;padding:12px 14px;outline:none;text-align:right;background:#fff;font-size:15px;min-width:0}
+.btn{width:38px;height:38px;border:none;border-radius:50%;background:#fff;font-size:17px;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.btn-green{background:#00A884;color:#fff;width:44px;height:44px;font-size:20px}
+.clear{font-size:11px;color:#d00;background:#fff;border:1px solid #fcc;padding:4px 10px;border-radius:10px;cursor:pointer}
 </style>
 </head>
 <body>
-<aside id="side"><button id="new">＋ محادثة جديدة</button><div id="list"></div></aside>
-<main>
-<header><button id="menu">☰</button><div class="logo"></div><strong>ميتاء</strong><button id="studioBtn" class="ib g" style="margin-inline-start:auto">🎨</button></header>
-<div id="msgs"></div>
-<form id="f"><button type="button" class="ib g" id="att">📎</button><input type="file" id="fi" accept="image/*" hidden><textarea id="t" rows="1" placeholder="اسأل ميتاء أي شيء…"></textarea><button class="ib">➤</button></form>
-</main>
-<div id="studio" hidden><div class="sbox">
-<div class="shead"><strong>استوديو الصور</strong><button id="sx">✕</button></div>
-<canvas id="cv" width="800" height="800"></canvas>
-<div class="ctl">
-<button type="button" class="btn p w" id="sup">📷 اختر صورة من جهازك</button><input type="file" id="sfi" accept="image/*" hidden>
-<label class="w">الكلام على الصورة<textarea id="stx" rows="2" placeholder="مثال: عرض الجمعة، خصم ٣٠٪"></textarea></label>
-<label>الموضع<select id="spos"><option value="bottom">أسفل</option><option value="center">وسط</option><option value="top">أعلى</option></select></label>
-<label>الفلتر<select id="sfl"><option value="none">بدون</option><option value="bw">أبيض وأسود</option><option value="warm">دافئ</option><option value="cool">بارد</option><option value="vivid">حيوي</option></select></label>
-<label>لون الخط<input type="color" id="scol" value="#ffffff"></label>
-<label>حجم الخط<input type="range" id="ssz" min="30" max="140" value="70"></label>
-<button type="button" class="btn p w" id="sdl">⬇ تحميل الصورة</button>
-</div></div></div>
+
+<div class="top">
+ <div style="display:flex;gap:10px;align-items:center">
+  <span>Meta AI ✔️</span>
+  <button class="clear" onclick="clearChat()">مسح المحادثة</button>
+ </div>
+ <div>⋮</div>
+</div>
+<div class="credit-top">تمت البرمجة من قبل ولد عطاء - أبو بنيان عطاء</div>
+
+<div class="center" id="mainCenter">
+ <div class="dots"><div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div><div class="dot d4"></div><div class="dot d5"></div><div class="dot d6"></div><div class="dot d7"></div></div>
+ <div class="greet">تم تصميمي من قبل المبرمج<br>أبو بنيان عطاء</div>
+ <div class="suggest">
+  <div class="chip" onclick="sendText('أريد أن أكتب رسالة إلى عميل')">أريد أن أكتب رسالة إلى عميل 📄</div>
+  <div class="chip" onclick="sendText('أريد أن أسمع نكتة')">أريد أن أسمع نكتة 📄</div>
+  <div class="chip" onclick="sendText('أريد شيئا جديدا لقراءته')">أريد شيئًا جديدًا لقراءته 📄</div>
+  <div class="chip" onclick="sendText('أريد أن أنشئ صورة')">أريد أن أنشئ صورة 📄</div>
+  <div class="chip" onclick="sendText('أريد أن أخطط لعطلة')">أريد أن أخطط لعطلة 📄</div>
+ </div>
+</div>
+
+<div id="chat"></div>
+
+<div class="bar-wrap">
+ <div class="credit-bottom">تمت البرمجة من قبل ولد عطاء - أبو بنيان عطاء © 2026</div>
+ <div class="bar">
+  <button class="btn btn-green" id="sendBtn" onclick="doAction()">🎤</button>
+  <button class="btn">📷</button>
+  <button class="btn">📎</button>
+  <input id="msgInput" placeholder="مراسلة" oninput="checkInput()">
+  <button class="btn">😊</button>
+ </div>
+</div>
+
 <script>
-const SYS="أنت ميتاء، مساعد ذكي ودود. ترد بالعربية وبلهجة بسيطة ومرحة وباختصار، كأنك صديق وليس روبوتاً. للأسئلة الطبية أعطِ معلومة عامة وانصح بمراجعة الطبيب. إن لم تعرف فقل ذلك بصدق.";
-const SUG=["اكتب لي رسالة شكر لزميل","اشرح لي الذكاء الاصطناعي ببساطة","اقترح خطة وجبات صحية","ساعدني أذاكر لاختبار"];
-const $=id=>document.getElementById(id);
-let chats=[],cur=null,busy=false;
-try{chats=JSON.parse(localStorage.getItem("mitaa")||"[]")}catch(e){chats=[]}
-function save(){try{localStorage.setItem("mitaa",JSON.stringify(chats.slice(0,30)))}catch(e){}}
-function newChat(){cur={id:Date.now(),title:"محادثة جديدة",m:[]};chats.unshift(cur);render();$("side").classList.remove("open")}
-function render(){
-  $("list").innerHTML="";
-  chats.forEach(c=>{const b=document.createElement("button");b.textContent=c.title;b.className=c===cur?"on":"";b.onclick=()=>{cur=c;render()};$("list").appendChild(b)});
-  $("msgs").innerHTML="";
-  if(!cur||!cur.m.length){
-    $("msgs").innerHTML=`<div id="hero"><div class="logo" style="width:72px;height:72px;margin:auto"></div><h2>أهلاً، أنا ميتاء ✨</h2><p style="color:var(--mute)">اسألني أي شي، أو ارفع صورة</p><div class="chips">${SUG.map(s=>`<button>${s}</button>`).join("")}</div></div>`;
-    document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{ $("t").value=b.textContent; $("f").requestSubmit() });
-    return;
+// 👇 هنا تحط المفتاح فقط 👇
+const API_KEY = "gsk_ضع_مفتاحك_هنا";
+// 👆 انتهى مكان المفتاح 👆
+
+const chat = document.getElementById('chat');
+const main = document.getElementById('mainCenter');
+const input = document.getElementById('msgInput');
+const btn = document.getElementById('sendBtn');
+
+let messages = JSON.parse(localStorage.getItem("akal_yamani_final") || "[]");
+function loadHistory(){
+ if(messages.length > 0){
+  main.style.display = 'none';
+  messages.forEach(m => {
+   let d = document.createElement('div');
+   d.className = 'msg ' + m.who;
+   d.textContent = m.text;
+   chat.appendChild(d);
+  });
+  chat.scrollTop = chat.scrollHeight;
+ }
+}
+loadHistory();
+function saveHistory(){ localStorage.setItem("akal_yamani_final", JSON.stringify(messages)); }
+function clearChat(){
+ if(confirm("تمسح المحادثة للأبد؟")){
+  messages = []; localStorage.removeItem("akal_yamani_final");
+  chat.innerHTML = ""; main.style.display = 'flex';
+ }
+}
+function checkInput(){ btn.textContent = input.value.trim() ? "➤" : "🎤"; }
+function addMsg(text, who){
+ if(main.style.display !== 'none') main.style.display = 'none';
+ let d = document.createElement('div'); d.className = 'msg ' + who; d.textContent = text;
+ chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+ messages.push({text, who}); saveHistory();
+}
+function sendText(t){ handleSend(t); }
+
+async function getAIReply(text){
+  let cleanKey = API_KEY.trim().replace(/["' ]/g, "");
+  if(!cleanKey.startsWith("gsk_") || cleanKey.includes("ضع_مفتاحك") || cleanKey.length < 20){
+    return "حط المفتاح فوق في مكان API_KEY عشان أرد بذكاء حقيقي";
   }
-  cur.m.forEach(m=>{const d=document.createElement("div");d.className="m "+(m.role==="user"?"u":"a");d.textContent=m.content;$("msgs").appendChild(d)});
-  $("msgs").scrollTop=99999;
-}
-async function apiChat(msgs,imageFile){
-  let image=null;
-  if(imageFile) image=await new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(imageFile)});
-  const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:msgs,image})});
-  const j=await res.json().catch(()=>({}));
-  if(!res.ok) throw new Error(j.error||("خطأ "+res.status));
-  return j.text;
-}
-let pendingImage=null;
-$("att").onclick=()=>$("fi").click();
-$("fi").onchange=e=>{pendingImage=e.target.files[0]; $("t").placeholder="صورة مرفقة ✅ اكتب سؤالك عنها..."; $("t").focus()};
-$("f").onsubmit=async e=>{
-  e.preventDefault();
-  const txt=$("t").value.trim();
-  if(!txt||busy) return;
-  if(!cur) newChat();
-  const imgFile=pendingImage; pendingImage=null; $("t").placeholder="اسأل ميتاء أي شيء…";
-  cur.m.push({role:"user",content:txt}); if(cur.title==="محادثة جديدة") cur.title=txt.slice(0,30);
-  $("t").value=""; render();
-  const out=document.createElement("div"); out.className="m a"; out.textContent="…"; $("msgs").appendChild(out); $("msgs").scrollTop=99999;
-  busy=true;
   try{
-    const msgs=[{role:"user",content:SYS+"\n\nسؤال المستخدم: "+txt},...cur.m.slice(0,-1).map(m=>({role:m.role,content:m.content}))];
-    const toSend=msgs.slice(-6);
-    const reply=await apiChat(toSend,imgFile);
-    out.textContent=reply; cur.m.push({role:"assistant",content:reply});
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer " + cleanKey
+      },
+      body:JSON.stringify({
+        model:"llama-3.3-70b-versatile",
+        messages:[
+          {role:"system",content:"أنت العقل اليمني، مساعد ذكي من برمجة ولد عطاء أبو بنيان من حضرموت اليمن. رد بلهجة يمنية خفيفة ومحترمة ومفيدة."},
+          {role:"user",content:text}
+        ],
+        temperature:0.7
+      })
+    });
+    const data = await res.json();
+    if(data.error){
+      return "Groq يقول: " + data.error.message;
+    }
+    if(data.choices && data.choices[0]){
+      return data.choices[0].message.content;
+    }
+    return "رد فاضي من Groq";
   }catch(err){
-    out.textContent="خطأ: "+err.message;
-    console.log("خطأ ميتاء:",err);
+    return "خطأ اتصال: " + err.message;
   }
-  busy=false; save(); render();
-};
-$("new").onclick=newChat;
-$("menu").onclick=()=>$("side").classList.toggle("open");
-let studioImg=null;
-$("studioBtn").onclick=()=>{ $("studio").hidden=false };
-$("sx").onclick=()=>{ $("studio").hidden=true };
-$("sup").onclick=()=>$("sfi").click();
-$("sfi").onchange=e=>{const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{studioImg=new Image(); studioImg.onload=drawStudio; studioImg.src=r.result}; r.readAsDataURL(f)};
-function drawStudio(){
-  const cv=$("cv"),ctx=cv.getContext("2d"); ctx.clearRect(0,0,800,800);
-  if(studioImg){ const s=Math.max(800/studioImg.width,800/studioImg.height); const w=studioImg.width*s,h=studioImg.height*s; ctx.drawImage(studioImg,(800-w)/2,(800-h)/2,w,h); }
-  const f=$("sfl").value; if(f!=="none"){ctx.fillStyle=f==="bw"?"rgba(0,0,0,0.15)":f==="warm"?"rgba(255,150,0,0.15)":f==="cool"?"rgba(0,100,255,0.15)":"rgba(255,0,150,0.12)"; ctx.fillRect(0,0,800,800);}
-  const txt=$("stx").value.trim(); if(txt){ctx.font=`700 ${$("ssz").value}px Cairo, sans-serif`; ctx.textAlign="center"; ctx.fillStyle=$("scol").value; ctx.shadowColor="rgba(0,0,0,0.6)"; ctx.shadowBlur=10; const y=$("spos").value==="top"?120:$("spos").value==="center"?400:680; ctx.fillText(txt,400,y);}
 }
-["stx","spos","sfl","scol","ssz"].forEach(id=>$(id).oninput=drawStudio);
-$("sdl").onclick=()=>{const a=document.createElement("a"); a.download="mitaa.png"; a.href=$("cv").toDataURL("image/png"); a.click()};
-if(!cur&&chats.length) cur=chats[0];
-if(!cur) newChat(); else render();
+
+async function handleSend(custom){
+ let t = custom || input.value.trim(); if(!t) return;
+ addMsg(t, 'me'); input.value = ""; checkInput();
+ let typing = document.createElement('div');
+ typing.textContent = "العقل اليمني يكتب..."; typing.style.cssText = "font-size:12px;color:#666;padding:6px 12px";
+ chat.appendChild(typing);
+ let reply = await getAIReply(t);
+ typing.remove();
+ addMsg(reply, 'bot');
+}
+function doAction(){ if(btn.textContent === "➤") handleSend(); }
+input.addEventListener("keydown", e => { if(e.key === "Enter") handleSend(); });
 </script>
 </body>
-                                                           </html>
+</html>
