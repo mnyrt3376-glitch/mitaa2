@@ -1,4 +1,4 @@
-// ميتاء - سيرفر بسيط
+// ميتاء – سيرفر مصحح لـ Vercel
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -7,8 +7,6 @@ import { fileURLToPath } from "node:url";
 const KEY = process.env.GEMINI_API_KEY;
 const TEXT_MODEL = process.env.TEXT_MODEL || "gemini-2.5-flash";
 const IMAGE_MODEL = process.env.IMAGE_MODEL || "gemini-2.5-flash-image";
-const PORT = process.env.PORT || 3000;
-if (!KEY) { console.error("لازم تحدد GEMINI_API_KEY"); process.exit(1); }
 const dir = path.dirname(fileURLToPath(import.meta.url));
 
 async function gemini(model, body) {
@@ -47,12 +45,13 @@ async function edit({ image, prompt }) {
   });
   const part = (j.candidates?.[0]?.content?.parts || []).find((p) => p.inlineData);
   const d = part && part.inlineData;
-  if (!d) throw new Error("الموديل ما رجع صورة (ممكن رفض الطلب)");
+  if (!d) throw new Error("الموديل ما رجّع صورة (ممكن رفض الطلب)");
   return { image: `data:${d.mimeType};base64,${d.data}` };
 }
 const routes = { "/api/chat": chat, "/api/edit": edit };
 const server = http.createServer(async (req, res) => {
   const send = (code, obj, type = "application/json") => { res.writeHead(code, { "Content-Type": type }); res.end(type === "application/json" ? JSON.stringify(obj) : obj); };
+  if (!KEY) return send(500, { error: "GEMINI_API_KEY مو موجود في Vercel" });
   const url = req.url.split("?")[0];
   if (req.method === "POST" && routes[url]) {
     let raw = "";
@@ -63,5 +62,8 @@ const server = http.createServer(async (req, res) => {
     send(200, fs.readFileSync(path.join(dir, "index.html")), "text/html; charset=utf-8");
   } else send(404, { error: "not found" });
 });
-server.listen(PORT, () => console.log("ميتاء شغال على " + PORT));
-export default server;
+
+// هذا هو التصحيح: بدون listen، Vercel هو اللي يشغله
+export default function handler(req, res) {
+  server.emit('request', req, res);
+}
